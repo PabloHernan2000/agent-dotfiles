@@ -5,6 +5,7 @@ Configuración global compartida para agentes de IA (Antigravity y otros agentes
 ## Estructura
 
 - `agents-skills/`: Skills compartidas multi-agente (`~/.agents/skills/`).
+- `.skill-lock.json`: Lockfile completo de `npx skills` (`~/.agents/.skill-lock.json`).
 - `antigravity/`:
   - `AGENTS.md`: Regla global base (`codebase-memory`).
   - `rules/`: Reglas globales (`global_engineering_standards.md`, `index_preference.md`, `git_branch_from_main.md`).
@@ -55,3 +56,37 @@ Con base únicamente en lo que observes en el código real, redacta un archivo `
 
 Muéstrame el borrador primero o pregúntame si falta algún detalle de negocio antes de guardar `AGENTS.md`.
 ```
+
+## Cómo actualizar las skills
+
+### 1. En tu PC principal
+Las skills instaladas vía `npx skills` (en `agents-skills/` y rastreadas en `.skill-lock.json`) se actualizan con:
+
+```bash
+npx skills update -g
+```
+
+Después de actualizar:
+1. Revisa qué cambió dentro del repo antes de confirmar:
+   ```bash
+   cd /ruta/a/agent-dotfiles
+   git status
+   git diff
+   ```
+   *(Si `npx skills` llegara a reenlazar alguna skill que ya habías depurado en `antigravity/skills/`, puedes descartarla con `rm antigravity/skills/<nombre>` antes de hacer commit).*
+2. Guarda y sube los cambios:
+   ```bash
+   git add -A
+   git commit -m "chore: update skills"
+   git push
+   ```
+
+### 2. En tus demás PCs
+No hace falta volver a correr `npx skills update -g`; solo descarga los cambios del repo:
+
+```bash
+cd /ruta/a/agent-dotfiles
+git pull
+```
+
+*(Las 30 skills directas dentro de `antigravity/skills/` que no provienen de `npx skills` también se actualizan directamente editándolas en este repo y haciendo `git pull`).*
