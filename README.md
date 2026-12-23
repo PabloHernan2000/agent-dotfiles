@@ -36,3 +36,22 @@ Para que los symlinks de `antigravity/skills/` funcionen correctamente en Window
 3. Ejecuta `install.sh` desde **Git Bash** (o enlaza manualmente hacia `%USERPROFILE%\.gemini\config` y `%USERPROFILE%\.agents\skills`).
 
 Si usas MCPs locales (`codebase-memory`, `obsidian`), copia `antigravity/mcp_config.example.json` a `~/.gemini/config/mcp_config.json` (o `%USERPROFILE%\.gemini\config\mcp_config.json`) y ajusta las rutas de esa máquina.
+
+## Prompt para generar `AGENTS.md` en cualquier proyecto
+
+Copia y pega este prompt al abrir cualquier repositorio nuevo o existente:
+
+```text
+Analiza este repositorio antes de escribir nada (indexa el proyecto con codebase-memory si aún no lo está y revisa los archivos de configuración principales como package.json, pubspec.yaml, pyproject.toml, Dockerfile, etc.).
+
+Con base únicamente en lo que observes en el código real, redacta un archivo `AGENTS.md` en la raíz del proyecto que sea conciso, accionable y de alto valor (máximo ~120 líneas, sin relleno) con las siguientes secciones:
+
+1. **Resumen y Stack:** Qué hace el proyecto, lenguaje/framework principal, base de datos y servicios externos detectados.
+2. **Arquitectura y Estructura:** Patrón arquitectónico usado y propósito de las carpetas clave.
+3. **Comandos Esenciales:** Comandos exactos para instalar, correr en local, hacer build, correr linter/typecheck, tests y migraciones (solo los que realmente existan en el repo).
+4. **Convenciones del Proyecto:** Patrones de código, manejo de errores, validación, estructura de módulos, estilos/UI o branching que ya sigue el proyecto y que deben respetarse.
+5. **Reglas Críticas y Precauciones:** Variables de entorno requeridas (solo nombres, nunca valores), archivos autogenerados o delicados que no deben editarse a mano, y gotchas importantes.
+6. **Skills Recomendadas:** Lista breve de las skills activas más relevantes para este stack específico.
+
+Muéstrame el borrador primero o pregúntame si falta algún detalle de negocio antes de guardar `AGENTS.md`.
+```
