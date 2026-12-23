@@ -14,6 +14,8 @@ Configuración global compartida para agentes de IA (Antigravity y otros agentes
 
 ## Uso en una PC nueva
 
+### macOS, Linux y Windows (WSL)
+
 ```bash
 git clone https://github.com/PabloHernan2000/agent-dotfiles.git
 cd agent-dotfiles
@@ -21,4 +23,16 @@ chmod +x install.sh
 ./install.sh
 ```
 
-Si usas MCPs locales (`codebase-memory`, `obsidian`), copia `antigravity/mcp_config.example.json` a `~/.gemini/config/mcp_config.json` y ajusta las rutas de esa máquina.
+> **Nota para Linux / WSL:** Si usas `mcp_config.json`, ajusta las rutas y la variable `PATH` (por ejemplo, si no usas Homebrew en `/opt/homebrew/bin`).
+
+### Windows nativo (PowerShell / CMD)
+
+Para que los symlinks de `antigravity/skills/` funcionen correctamente en Windows:
+1. Activa el **Modo Desarrollador** en Windows (*Configuración → Sistema → Para desarrolladores*) o ejecuta la terminal como Administrador.
+2. Clona el repositorio habilitando symlinks en Git:
+   ```powershell
+   git clone -c core.symlinks=true https://github.com/PabloHernan2000/agent-dotfiles.git
+   ```
+3. Ejecuta `install.sh` desde **Git Bash** (o enlaza manualmente hacia `%USERPROFILE%\.gemini\config` y `%USERPROFILE%\.agents\skills`).
+
+Si usas MCPs locales (`codebase-memory`, `obsidian`), copia `antigravity/mcp_config.example.json` a `~/.gemini/config/mcp_config.json` (o `%USERPROFILE%\.gemini\config\mcp_config.json`) y ajusta las rutas de esa máquina.
