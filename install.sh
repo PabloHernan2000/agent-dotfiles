@@ -16,8 +16,9 @@ backup_and_link() {
   ln -sfn "$src" "$dst"
 }
 
-# 1. Shared skills (~/.agents/skills)
+# 1. Shared skills (~/.agents/skills y .skill-lock.json)
 backup_and_link "$REPO_DIR/agents-skills" "$AGENTS_SKILLS"
+backup_and_link "$REPO_DIR/.skill-lock.json" "$HOME/.agents/.skill-lock.json"
 
 # 2. Antigravity global config (~/.gemini/config)
 backup_and_link "$REPO_DIR/antigravity/AGENTS.md" "$AGY_CONFIG/AGENTS.md"
